@@ -124,3 +124,39 @@ do $$ begin
     execute 'alter publication supabase_realtime add table public.shared_trips';
   end if;
 end $$;
+
+-- Shared public carnet for every visitor to the published app.
+-- Anyone who can open the site can read and modify this single row.
+create table if not exists public.paris_shared_state (
+  id integer primary key default 1 check (id = 1),
+  data jsonb not null
+);
+
+alter table public.paris_shared_state enable row level security;
+alter table public.paris_shared_state replica identity full;
+grant select, insert, update on public.paris_shared_state to anon, authenticated;
+
+drop policy if exists "Anyone can read the shared carnet" on public.paris_shared_state;
+create policy "Anyone can read the shared carnet"
+  on public.paris_shared_state for select to anon, authenticated
+  using (true);
+
+drop policy if exists "Anyone can create the shared carnet" on public.paris_shared_state;
+create policy "Anyone can create the shared carnet"
+  on public.paris_shared_state for insert to anon, authenticated
+  with check (id = 1);
+
+drop policy if exists "Anyone can update the shared carnet" on public.paris_shared_state;
+create policy "Anyone can update the shared carnet"
+  on public.paris_shared_state for update to anon, authenticated
+  using (true)
+  with check (id = 1);
+
+do $$ begin
+  if not exists (
+    select 1 from pg_publication_tables
+    where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'paris_shared_state'
+  ) then
+    execute 'alter publication supabase_realtime add table public.paris_shared_state';
+  end if;
+end $$;
