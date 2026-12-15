@@ -118,7 +118,7 @@ function App() {
   useEffect(() => { localStorage.setItem(STORE, JSON.stringify(state)); }, [state]);
   useEffect(() => {
     document.documentElement.dataset.theme = state.dark ? 'dark' : 'light';
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', state.dark ? '#1f2220' : '#f6f1e9');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', state.dark ? '#120d10' : '#f6f1e9');
   }, [state.dark]);
   useEffect(() => {
     setLiveWeather(null);
