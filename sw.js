@@ -1,5 +1,5 @@
-const CACHE = 'paris-a-deux-v2';
-const PRECACHE = ["./assets/index-CEcXOXiE.js","./assets/index-DY53C1FX.css"];
+const CACHE = 'paris-a-deux-v3';
+const PRECACHE = ["./assets/index-BEhWd-PU.js","./assets/index-D4Qnxp4E.css"];
 const SHELL = [
   './', './manifest.webmanifest', './icons/apple-touch-icon.png',
   './icons/icon-192.png', './icons/icon-512.png', ...PRECACHE

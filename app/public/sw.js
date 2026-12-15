@@ -1,4 +1,4 @@
-const CACHE = 'paris-a-deux-v2';
+const CACHE = 'paris-a-deux-v3';
 const PRECACHE = [];
 const SHELL = [
   './', './manifest.webmanifest', './icons/apple-touch-icon.png',

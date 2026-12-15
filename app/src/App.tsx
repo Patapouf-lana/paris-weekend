@@ -180,7 +180,7 @@ function App() {
 
   return <div className="app-shell">
     <header className="topbar">
-      <button className="brand-mark" onClick={() => setTab('home')} aria-label="Accueil"><span className="brand-heart">♥</span><span className="brand-text">PARIS<br />À DEUX</span></button>
+      <button className="brand-mark" onClick={() => setTab('home')} aria-label="Accueil"><img className="brand-logo" src="./icons/icon-192.png" alt=""/><span className="brand-text">PARIS<br />À DEUX</span></button>
       <div className="topbar-center"><div className="eyebrow">LE CARNET DE</div><strong>Rayan <span>&</span> Lana</strong></div>
       <div className="top-actions">
         <button className="icon-button" aria-label="Recherche" onClick={() => setTab('program')}><Search size={18}/></button>
