@@ -142,7 +142,7 @@ export const hotelOptions = [
     rate: 'Dès 63 € affichés sur la fiche officielle · tarif de départ, pas le prix de vos dates.',
     extra: 'Taxe de séjour affichée : 3,25 € / personne / nuit. Petit-déjeuner : 12,50 € pré-réservé ou 12,90 € sur place.',
     walk: '7 min du métro Porte de Vincennes', score: '4,2/5 · 2 735 avis (fiche hôtel)',
-    image: './images/hotel-vincennes.jpg', imageCaption: 'Porte de Vincennes · photo du quartier, pas de l’hôtel', imageCredit: 'Mbzt · CC BY 3.0', imageSource: 'https://commons.wikimedia.org/wiki/File:P1050323_Paris_XII_porte_de_Vincennes_rwk.JPG', url: 'https://www.meininger-hotels.com/fr/hotels/paris/hotel-paris-porte-de-vincennes/', coordinates: [48.8417, 2.4099] as [number, number]
+    image: './images/hotel-vincennes.jpg?v=red-20261215', imageCaption: 'Chambre · MEININGER Paris Porte de Vincennes', url: 'https://www.meininger-hotels.com/fr/hotels/paris/hotel-paris-porte-de-vincennes/', coordinates: [48.8417, 2.4099] as [number, number]
   },
   {
     id: 'ibis-montmartre', name: 'ibis budget Paris Porte de Montmartre', address: '45 rue du Docteur Babinski, 75018 Paris',
@@ -150,6 +150,6 @@ export const hotelOptions = [
     rate: 'Prix de vos dates à vérifier sur le site officiel.',
     extra: 'Petit-déjeuner en supplément ; parking couvert payant. Métro indiqué à environ 5 min à pied.',
     walk: 'Environ 5 min du métro', score: 'Comparatif d’avis récents à faire avant réservation',
-    image: './images/hotel-montmartre.jpg', imageCaption: 'Porte de Montmartre · photo du quartier, pas de l’hôtel', imageCredit: 'KoS · CC BY-SA 3.0', imageSource: 'https://commons.wikimedia.org/wiki/File:Puces_de_saint_ouen.jpg', url: 'https://all.accor.com/hotel/2597/index.fr.shtml', coordinates: [48.9010, 2.3341] as [number, number]
+    image: './images/hotel-montmartre.jpg?v=red-20261215', imageCaption: 'Chambre · ibis budget Paris Porte de Montmartre', url: 'https://all.accor.com/hotel/2597/index.fr.shtml', coordinates: [48.9010, 2.3341] as [number, number]
   }
 ];
