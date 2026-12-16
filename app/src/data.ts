@@ -1,3 +1,4 @@
+import { weekendPlaces, weekendPlan } from './weekend';
 export type Kind = 'culture' | 'food' | 'atelier' | 'plein-air' | 'sport' | 'shopping' | 'hotel';
 export type Status = 'À faire' | 'Prévu' | 'Réservé' | 'En cours' | 'Terminé' | 'Annulé';
 export type Place = {
@@ -31,14 +32,15 @@ export type Place = {
   imageSource?: string;
   status?: Status;
   scheduled?: boolean;
+  hotelStop?: boolean;
 };
 
-export const checkedAt = '15 décembre 2026';
+export const checkedAt = '16 décembre 2026';
 
 export const places: Place[] = [
-  { id: 'louvre', name: 'Musée du Louvre', short: 'Le Louvre', kind: 'culture', address: 'Rue de Rivoli, 75001 Paris', area: 'Louvre · 1er', coordinates: [48.8606, 2.3376], lines: ['1', '7'], description: 'Gardez une vraie plage de 2 h 30 à 3 h, puis choisissez quelques salles à l’avance. La réservation d’un créneau est vivement conseillée.', duration: '2 h 30 – 3 h', priceEach: 22, nonEeaPriceEach: 32, youthFreeBefore: 26, youthRequiresEea: true, youthPriceLabel: 'Gratuit · moins de 26 ans France/EEE', priceLabel: '22 € France/EEE · 32 € hors EEE', priceState: 'verified', priority: 1, official: 'https://www.louvre.fr/visiter/horaires-tarifs', source: 'https://www.louvre.fr/visiter/horaires-tarifs?tab=musee-du-louvre', highlight: 'Gratuit pour vous à 19 ans si vous présentez chacun une pièce d’identité française.', openNote: 'Fermé le mardi. Les billets gratuits se réservent sur le site officiel ; pièce d’identité à présenter.', image: './images/louvre.jpg', imageCaption: 'Cour Napoléon et pyramide du Louvre', imageCredit: 'Benh LIEU SONG · CC BY-SA 3.0', imageSource: 'https://commons.wikimedia.org/wiki/File:Louvre_Museum_Wikimedia_Commons.jpg' },
+  { id: 'louvre', name: 'Musée du Louvre', short: 'Le Louvre', kind: 'culture', address: 'Rue de Rivoli, 75001 Paris', area: 'Louvre · 1er', coordinates: [48.8606, 2.3376], lines: ['1', '7'], description: 'Choisissez quelques salles à l’avance pour profiter de la matinée avant les Tuileries. La réservation d’un créneau est vivement conseillée.', duration: '2 h 30 – 3 h', priceEach: 22, nonEeaPriceEach: 32, youthFreeBefore: 26, youthRequiresEea: true, youthPriceLabel: 'Gratuit · moins de 26 ans France/EEE', priceLabel: '22 € France/EEE · 32 € hors EEE', priceState: 'verified', priority: 1, official: 'https://www.louvre.fr/visiter/horaires-tarifs', source: 'https://www.louvre.fr/visiter/horaires-tarifs?tab=musee-du-louvre', highlight: 'Gratuit pour vous à 19 ans si vous présentez chacun une pièce d’identité française.', openNote: 'Fermé le mardi. Les billets gratuits se réservent sur le site officiel ; pièce d’identité à présenter.', image: './images/louvre.jpg', imageCaption: 'Cour Napoléon et pyramide du Louvre', imageCredit: 'Benh LIEU SONG · CC BY-SA 3.0', imageSource: 'https://commons.wikimedia.org/wiki/File:Louvre_Museum_Wikimedia_Commons.jpg' },
   { id: 'black-angus', name: 'Black Angus République', short: 'Black Angus', kind: 'food', address: '8 place de la République, 75011 Paris', area: 'République · 11e', coordinates: [48.8674, 2.3640], lines: ['3', '5', '8', '9', '11'], description: 'Le Black Red est un cœur de rumsteak Angus, servi avec frites et purée. Ce n’est pas du bœuf de Kobe.', duration: '1 h 30', priceEach: 29, priceLabel: '29 € le Black Red · hors boissons', priceState: 'verified', priority: 2, official: 'https://restaurantblackangus.com/black-angus-republique/', source: 'https://restaurantblackangus.com/black-angus-republique/', highlight: 'Duo estimé à 58 € hors boissons et suppléments.', image: './images/black-angus.jpg', imageCaption: 'Place de la République · secteur du restaurant', imageCredit: 'Gerda Arendt · CC0', imageSource: 'https://commons.wikimedia.org/wiki/File:Place_de_la_R%C3%A9publique,_Paris.jpg' },
-  { id: 'gutea', name: 'GuTea · bubble tea & peinture', short: 'GuTea', kind: 'atelier', address: '1 rue des Tanneries, 75013 Paris', area: 'Gobelins · 13e', coordinates: [48.8270, 2.3606], lines: ['6', '7'], description: 'Adresse vérifiée pour le café créatif que vous aviez en tête : on peint un support en buvant un bubble tea. Le prix varie selon l’objet choisi.', duration: '1 h 30 – 2 h', priceLabel: 'Support et boisson : tarif à confirmer', priceState: 'check', priority: 3, official: 'https://gutea.fr/', source: 'https://mesloisirs.fr/xp/cafes-creatifs-ateliers-diy-gutea-13eme-bubble-tea-cafe-peinture', highlight: 'Réservation, horaires et modèles disponibles à confirmer directement.', image: './images/gutea.jpg', imageCaption: 'Rue des Tanneries · quartier de GuTea', imageCredit: 'VVVCFFrance · CC BY-SA 4.0', imageSource: 'https://commons.wikimedia.org/wiki/File:Rue_des_tanneries.jpg' },
+  { id: 'gutea', name: 'GuTea · bubble tea & peinture', short: 'GuTea', kind: 'atelier', address: '1 rue des Tanneries, 75013 Paris', area: 'Gobelins · 13e', coordinates: [48.8270, 2.3606], lines: ['6', '7'], description: 'Adresse vérifiée pour le café créatif que vous aviez en tête : on peint un support en buvant un bubble tea. Le prix varie selon l’objet choisi.', duration: '1 h 30 – 2 h', priceLabel: 'Support et boisson : tarif à confirmer', priceState: 'check', priority: 3, official: 'https://gutea.fr/', source: 'https://mesloisirs.fr/xp/cafes-creatifs-ateliers-diy-gutea-13eme-bubble-tea-cafe-peinture', highlight: 'Réservation, horaires et modèles disponibles à confirmer directement.', image: './images/carnet/gutea.webp', imageCaption: 'Peinture au café', imageCredit: 'GuTea', imageSource: 'https://gutea.fr/' },
   { id: 'evolution', name: 'Grande Galerie de l’Évolution', short: 'Grande Galerie', kind: 'culture', address: '36 rue Geoffroy-Saint-Hilaire, 75005 Paris', area: 'Jardin des Plantes · 5e', coordinates: [48.8437, 2.3567], lines: ['5', '7', '10'], description: 'Une belle visite à combiner avec le Jardin des Plantes et le quartier latin. Vérifiez le billet et les horaires proches du départ.', duration: '1 h 30 – 2 h', priceEach: 13, youthFreeBefore: 25, youthRequiresEea: false, youthPriceLabel: 'Gratuit · moins de 25 ans', priceLabel: '13 € plein tarif · fermée le mardi', priceState: 'verified', priority: 4, official: 'https://www.jardindesplantesdeparis.fr/fr/grande-galerie-de-l-evolution', source: 'https://www.jardindesplantesdeparis.fr/fr/questions-frequentes', highlight: 'Les espaces permanents des Galeries du Muséum sont gratuits avant 25 ans.', openNote: 'Fermée le mardi. Pièce d’identité à présenter ; les expositions temporaires peuvent avoir leurs propres tarifs.', image: './images/evolution.jpg', imageCaption: 'Grande Galerie · vue intérieure', imageCredit: 'sacratomato_hr · CC BY-SA 2.0', imageSource: 'https://commons.wikimedia.org/wiki/File:Interior_of_the_Grande_galerie_de_l%27%C3%A9volution,_Paris_3_June_2010.jpg' },
   { id: 'jardin', name: 'Jardin du Luxembourg', short: 'Luxembourg', kind: 'plein-air', address: 'Rue de Médicis, 75006 Paris', area: 'Saint-Germain · 6e', coordinates: [48.8462, 2.3371], lines: ['4', '10'], description: 'Pause sans billet après le musée. En janvier, prévoyez une promenade courte et vérifiez les horaires saisonniers des grilles.', duration: '45 min – 1 h', priceEach: 0, priceLabel: 'Gratuit', priceState: 'verified', priority: 5, official: 'https://www.senat.fr/visite/jardin/horaires.html', source: 'https://www.senat.fr/visite/jardin/horaires.html', image: './images/luxembourg.jpg', imageCaption: 'Jardin du Luxembourg · terrasse du Fer-à-Cheval', imageCredit: 'besopha · CC BY-SA 2.0', imageSource: 'https://commons.wikimedia.org/wiki/File:Le_jardin_du_Luxembourg_%C3%A0_Paris.jpg' },
   { id: 'rink-bercy', name: 'Patinoire Sonja Henie · Bercy', short: 'Patinoire Bercy', kind: 'sport', address: '8 boulevard de Bercy, 75012 Paris', area: 'Bercy · 12e', coordinates: [48.8382, 2.3788], lines: ['6', '14'], description: 'Piste accessible au public. En haute saison, l’entrée journée adulte affichée est 5,50 € ; location des patins 3,80 €. Séances exactes de janvier à confirmer.', duration: '1 h 30 – 2 h', priceEach: 9.3, priceLabel: '5,50 € + 3,80 € de patins / personne', priceState: 'verified', priority: 6, official: 'https://www.accorarena.com/fr/le-faubourg/patinoire/tarifs', source: 'https://www.accorarena.com/fr/le-faubourg/patinoire/tarifs', highlight: 'Gants et chaussettes chaudes à prévoir ; confirmer les règles de la séance.', openNote: 'Budget connu avec location : 18,60 € pour deux en séance journée haute saison. Horaires de janvier à vérifier.', image: './images/patinoire-bercy.jpg', imageCaption: 'Patinoire de Bercy · match de hockey sur glace', imageCredit: 'Chabe01 · CC BY-SA 4.0', imageSource: 'https://commons.wikimedia.org/wiki/File:Match_Hockey_Glace_Fran%C3%A7ais_Volants_Paris_x_Albatros_Brest_Patinoire_Palais_Omnisports_Paris_Bercy_-_Paris_XII_(FR75)_-_2026-11-07_-_1.jpg' },
@@ -62,48 +64,11 @@ export const lineColors: Record<string, string> = {
   '13': '#6ec4e8', '14': '#62259d', '7bis': '#83c491', 'RER C': '#f5a623'
 };
 
-export type PlanItem = { id: string; day: number; time: string; status: Status; note?: string; custom?: boolean };
+export type PlanItem = { id: string; day: number; time: string; status: Status; note?: string; custom?: boolean; duration?: string };
 
-export function starterPlan(days: number, saved: PlanItem[] = [], startDate = '2027-01-07'): PlanItem[] {
-  const savedById = new Map(saved.map((item) => [item.id, item]));
-  const closedWeekdays: Record<string, number[]> = { louvre: [2], evolution: [2], orsay: [1], rivoli59: [1], 'petit-palais': [1], versailles: [1] };
-  const recipe: Array<[number, string, string]> = days === 3 ? [
-    [0, '19:30', 'black-angus'],
-    [1, '10:00', 'louvre'], [1, '14:00', 'rivoli59'], [1, '16:30', 'gutea'],
-    [2, '10:00', 'orsay'], [2, '13:00', 'petit-palais'], [2, '15:30', 'opera']
-  ] : [
-    [0, '10:00', 'louvre'], [0, '14:15', 'rivoli59'], [0, '19:30', 'black-angus'],
-    [1, '10:00', 'gutea'], [1, '13:00', 'evolution'], [1, '16:00', 'jardin'], [1, '18:30', 'rink-bercy'],
-    [2, '10:00', 'orsay'], [2, '13:00', 'petit-palais'], [2, '16:00', 'opera'],
-    [3, '09:00', 'versailles']
-  ];
-  const plan: PlanItem[] = recipe.filter(([day]) => day < days).map(([day, time, id]) => {
-    const previous = savedById.get(id);
-    // Keep confirmed bookings exactly where the couple placed them.
-    const startsFriday = new Date(`${startDate}T12:00:00`).getDay() === 5;
-    const arrivalNote = id === 'black-angus' && day === 0 && days === 3 && startsFriday ? 'Vendredi : gardez cette étape souple selon l’heure d’arrivée de Lana.' : undefined;
-    return previous?.status === 'Réservé' ? { ...previous, note: arrivalNote } : { id, day, time, status: previous?.status ?? 'Prévu', note: arrivalNote };
-  });
-  for (const item of plan) {
-    const closed = closedWeekdays[item.id];
-    if (!closed) continue;
-    const weekday = (offset: number) => {
-      const date = new Date(`${startDate}T12:00:00Z`);
-      date.setUTCDate(date.getUTCDate() + offset);
-      return date.getUTCDay();
-    };
-    if (!closed.includes(weekday(item.day))) continue;
-    if (item.status === 'Réservé') {
-      item.note = `Réservation conservée ; vérifiez la fermeture le ${item.id === 'louvre' || item.id === 'evolution' ? 'mardi' : 'lundi'} avant de déplacer.`;
-      continue;
-    }
-    const nextOpen = Array.from({ length: days }, (_, i) => i).find((candidate) => candidate !== item.day && !closed.includes(weekday(candidate)));
-    if (nextOpen !== undefined) item.day = nextOpen;
-    else item.note = `Fermé ce jour-là (${item.id === 'louvre' || item.id === 'evolution' ? 'mardi' : 'lundi'}) · choisissez une autre date.`;
-  }
-  const included = new Set(plan.map((item) => item.id));
-  const protectedItems = saved.filter((item) => item.status === 'Réservé' || item.custom).filter((item) => !included.has(item.id));
-  return [...plan, ...protectedItems];
+// Date and duration edits must never regenerate a couple’s edited itinerary.
+export function starterPlan(days: number, saved?: PlanItem[], startDate = '2027-01-08'): PlanItem[] {
+  return saved ?? weekendPlan.filter(item => item.day < days);
 }
 
 export type Expense = { id: string; title: string; category: string; amount: number; paidBy: 'Rayan' | 'Lana' | 'À partager'; date: string };
@@ -125,14 +90,17 @@ export type StoredState = {
 };
 
 export const defaultState: StoredState = {
-  startDate: '2027-01-08', days: 3, rayanAge: 19, lanaAge: 19, eeaEligible: true, plan: starterPlan(3, [], '2027-01-08'), expenses: [], budgetLimit: 0,
-  hotelNightPrice: 60, selectedHotel: 'meininger', checkedTasks: [], extraPlaces: [], dark: false
+  startDate: '2027-01-08', days: 3, rayanAge: 19, lanaAge: 19, eeaEligible: true, plan: starterPlan(3), expenses: [], budgetLimit: 0,
+  hotelNightPrice: 60.96, selectedHotel: 'ibis-montmartre', checkedTasks: [], extraPlaces: weekendPlaces, dark: false
 };
 
 export const packingTasks = [
   'Manteaux chauds', 'Pulls & vêtements en couches', 'Chaussures confortables', 'Écharpes et gants',
   'Chargeurs & batterie externe', 'Billets et réservations', 'Pièces d’identité', 'Chaussettes pour la patinoire',
-  'Vêtements de rechange', 'Télécharger les billets hors ligne'
+  'Vêtements de rechange', 'Télécharger les billets hors ligne',
+  'Confirmer les trains de Lana', 'Réserver Mika Ninagawa au Grand Palais',
+  'Réserver deux entrées gratuites au Louvre', 'Confirmer la séance au Trocadéro',
+  'Vérifier la réservation Black Angus du dimanche', 'Choisir la sortie du vendredi soir'
 ];
 
 export const hotelOptions = [
@@ -146,10 +114,10 @@ export const hotelOptions = [
   },
   {
     id: 'ibis-montmartre', name: 'ibis budget Paris Porte de Montmartre', address: '45 rue du Docteur Babinski, 75018 Paris',
-    detail: 'Chambre double avec grand lit listée ; salle de bain en chambre et conditions du tarif à confirmer.',
-    rate: 'Prix de vos dates à vérifier sur le site officiel.',
+    detail: 'Chambre double avec grand lit et salle de bain. Départ tardif à 16 h prévu pour ce séjour.',
+    rate: 'Deux nuits · chambre pour deux.',
     extra: 'Petit-déjeuner en supplément ; parking couvert payant. Métro indiqué à environ 5 min à pied.',
-    walk: 'Environ 5 min du métro', score: 'Comparatif d’avis récents à faire avant réservation',
+    walk: 'Environ 5 min du métro', score: 'Porte de Montmartre',
     image: './images/hotel-montmartre.jpg?v=red-20261215', imageCaption: 'Chambre · ibis budget Paris Porte de Montmartre', imageCredit: '', imageSource: '', url: 'https://all.accor.com/hotel/2597/index.fr.shtml', coordinates: [48.9010, 2.3341] as [number, number]
   }
 ];
